@@ -8,7 +8,9 @@ import (
 
 func main() {
 	msg := &Test{
-		Id: 5,
+		Id:   5,
+		Name: "test",
+		Nums: []int32{1, 2, 3},
 	}
 	out, err := proto.Marshal(msg)
 	if err != nil {

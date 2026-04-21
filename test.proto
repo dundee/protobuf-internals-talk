@@ -6,4 +6,6 @@ option go_package = "example.com/main";
 
 message Test {
   uint64 id = 1;
+  string name = 2;
+  repeated int32 nums = 3;
 }

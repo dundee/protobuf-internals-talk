@@ -24,6 +24,8 @@ const (
 type Test struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Nums          []int32                `protobuf:"varint,3,rep,packed,name=nums,proto3" json:"nums,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,14 +67,30 @@ func (x *Test) GetId() uint64 {
 	return 0
 }
 
+func (x *Test) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Test) GetNums() []int32 {
+	if x != nil {
+		return x.Nums
+	}
+	return nil
+}
+
 var File_test_proto protoreflect.FileDescriptor
 
 const file_test_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
-	"test.proto\x12\x04main\"\x16\n" +
+	"test.proto\x12\x04main\">\n" +
 	"\x04Test\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x04R\x02idB\x12Z\x10example.com/mainb\x06proto3"
+	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
+	"\x04nums\x18\x03 \x03(\x05R\x04numsB\x12Z\x10example.com/mainb\x06proto3"
 
 var (
 	file_test_proto_rawDescOnce sync.Once
