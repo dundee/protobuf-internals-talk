@@ -1,4 +1,4 @@
-all: repeated.pb.go
+all: test.pb.go
 	go run .
 
 %.pb.go: %.proto
