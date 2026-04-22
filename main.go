@@ -1,20 +1,5 @@
 package main
 
-import (
-	"fmt"
-
-	"google.golang.org/protobuf/proto"
-)
-
 func main() {
-	msg := &Test{
-		Id:   5,
-		Name: "test",
-		Nums: []int32{1, 2, 3},
-	}
-	out, err := proto.Marshal(msg)
-	if err != nil {
-		panic(err)
-	}
-	fmt.Printf("Serialized: % x\n", out)
+	data := []byte{0x08, 0x05, 0x12, 0x03, 0x47, 0x6f, 0x21, 0x1a, 0x03, 0x01, 0x02, 0x03}
 }
