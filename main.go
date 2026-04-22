@@ -1,6 +1,11 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/google/go-cmp/cmp"
+	"google.golang.org/protobuf/proto"
+)
 
 func main() {
 	data := []byte{0x08, 0x05, 0x12, 0x03, 0x47, 0x6f, 0x21, 0x1a, 0x03, 0x01, 0x02, 0x03}
@@ -28,6 +33,19 @@ func main() {
 			panic(fmt.Sprintf("Unsupported wire type: %d", wireType))
 		}
 	}
+
+	// validate
+	msg := &Test{
+		Id:   5,
+		Name: "Go!",
+		Nums: []int32{1, 2, 3},
+	}
+	out, err := proto.Marshal(msg)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Printf("Serialized: % x\n", out)
+	fmt.Printf("Equals: %v\n", cmp.Equal(out, data))
 }
 
 func consumeTag(b byte) (fieldNumber int, wireType int) {
